@@ -1,0 +1,17 @@
+[Unit]
+Description=Feishu AI Agent (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/feishu-agent-node
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node src/main.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
